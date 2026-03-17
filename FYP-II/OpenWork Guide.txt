@@ -1,0 +1,38 @@
+Backend Guide (Starting Project) :
+	1) open backend_openwork folder in VS COde 
+	2) open terminal and run command "npm install" and then "npm run dev"
+
+Open Frontend (Starting Project) :
+	1) open backend_openwork folder in VS COde 
+	2) open terminal and run command "npm install" and then "npm run dev"
+
+
+Fontend Folder Structute :
+	Src has all folders
+	In Src:
+		1) Pages folder has all pages related to frontend 
+		2) store has all data related files:
+			a) asyncThunk has all call functions that are connecting and taking data from backend
+			b) slice folder has all slices related to pages 
+		3) route folder has all routing related to pages 
+	
+
+
+All pages now require connection to backend and some missing pages needed to be made. 
+
+
+Use Copoilt or any Other AI code editor to connect pages and backend.
+
+How Can you do this :
+	1) Run backend and frontend both and then register account as freelancer and client and connect pages which are not working.
+	2) Give full context to anyt model to do task tell them not to change any UI in Code but only logic and connection using asyncThunk.js and slice related to that page.
+
+
+(IMPORTANT ) Don't delete any asyncThunks.js Methods which are fetching data from backend
+If you have any confusion feel free to contact me.
+
+
+
+Also For Chat Conversation Ask AI tool to use : 
+	Sockect.IO and Backend Conversation  to connect and chat 
+	Also Socket for notifications

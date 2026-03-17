@@ -1,0 +1,402 @@
+{
+  "info": {
+    "name": "OpenWork API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"John Doe\",\n  \"role\": \"freelancer\",\n  \"phone\": \"555-1234\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Freelancers",
+      "item": [
+        {
+          "name": "List Freelancers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/freelancers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "freelancers"]
+            }
+          }
+        },
+        {
+          "name": "Get Freelancer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/freelancers/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "freelancers", "1"]
+            }
+          }
+        },
+        {
+          "name": "My Freelancer Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/freelancers/profile/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "freelancers", "profile", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Freelancer Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Experienced React developer\",\n  \"skills\": \"React, Node.js, TypeScript\",\n  \"experience_level\": \"senior\",\n  \"hourly_rate\": 50,\n  \"portfolio_link\": \"https://johndoe.dev\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/freelancers/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "freelancers", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Search Freelancers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/freelancers/search/skills?skill=react",
+              "host": ["{{base_url}}"],
+              "path": ["api", "freelancers", "search", "skills"],
+              "query": [
+                {
+                  "key": "skill",
+                  "value": "react"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "List Clients",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        },
+        {
+          "name": "My Client Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clients/profile/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "profile", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Client Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Tech Corp\",\n  \"organization_type\": \"IT Solutions\",\n  \"bio\": \"Leading tech company\",\n  \"location\": \"San Francisco, USA\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clients/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "clients", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Build React Dashboard\",\n  \"description\": \"Need a modern dashboard built with React and TypeScript\",\n  \"budget\": 2000,\n  \"deadline\": \"2024-03-31T23:59:59Z\",\n  \"skills_required\": \"React, TypeScript, Node.js\",\n  \"category\": \"web-development\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "projects"]
+            }
+          }
+        },
+        {
+          "name": "Get Project",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/projects/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "projects", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bids",
+      "item": [
+        {
+          "name": "Submit Bid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"proposed_amount\": 1800,\n  \"cover_letter\": \"I have 5+ years of experience with React and TypeScript. I can deliver quality work on time.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/bids",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bids"]
+            }
+          }
+        },
+        {
+          "name": "My Bids",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/bids/my-bids",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bids", "my-bids"]
+            }
+          }
+        },
+        {
+          "name": "Accept Bid",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/bids/1/accept",
+              "host": ["{{base_url}}"],
+              "path": ["api", "bids", "1", "accept"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Submit Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"freelancer_id\": 1,\n  \"bid_id\": 1,\n  \"rating\": 5,\n  \"comment\": \"Excellent work! Delivered on time with high quality.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reviews",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews"]
+            }
+          }
+        },
+        {
+          "name": "Get Freelancer Reviews",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/reviews/freelancer/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "freelancer", "1"]
+            }
+          }
+        },
+        {
+          "name": "My Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reviews/my-reviews",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "my-reviews"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

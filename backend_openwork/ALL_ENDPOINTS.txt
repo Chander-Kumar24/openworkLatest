@@ -1,0 +1,687 @@
+================================================================================
+                    OPENWORK API - COMPLETE ENDPOINTS LIST
+================================================================================
+
+API Base URL: http://localhost:5000/api
+API Version: 1.0.0
+
+================================================================================
+1. AUTHENTICATION ENDPOINTS (/api/auth)
+================================================================================
+
+POST   /api/auth/register
+       Description: Register a new user
+       Roles: Public
+       Body: { email, password, full_name, role, phone (optional) }
+       Returns: { message, token, user }
+
+POST   /api/auth/login
+       Description: Login with email and password
+       Roles: Public
+       Body: { email, password }
+       Returns: { message, token, user }
+
+GET    /api/auth/me
+       Description: Get current authenticated user
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { user }
+
+POST   /api/auth/logout
+       Description: Logout user
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+2. USERS ENDPOINTS (/api/users)
+================================================================================
+
+GET    /api/users/:userId
+       Description: Get user by ID
+       Roles: Public
+       Returns: { user }
+
+GET    /api/users
+       Description: Get all users (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { count, users }
+
+PUT    /api/users/profile
+       Description: Update current user profile
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { name (optional), phone (optional), profile_image (optional), bio (optional) }
+       Returns: { message, user }
+
+PATCH  /api/users/:userId/suspend
+       Description: Suspend user (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message, user }
+
+PATCH  /api/users/:userId/unsuspend
+       Description: Unsuspend user (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message, user }
+
+DELETE /api/users/:userId
+       Description: Delete user (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+3. FREELANCERS ENDPOINTS (/api/freelancers)
+================================================================================
+
+GET    /api/freelancers
+       Description: Get all freelancers
+       Roles: Public
+       Returns: { count, freelancers }
+
+GET    /api/freelancers/:freelancerId
+       Description: Get freelancer by ID
+       Roles: Public
+       Returns: { freelancer }
+
+GET    /api/freelancers/profile/me
+       Description: Get current freelancer profile
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { freelancer }
+
+PUT    /api/freelancers/profile
+       Description: Update freelancer profile
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Body: { bio (optional), skills (optional), experience_level (optional), hourly_rate (optional), portfolio_link (optional) }
+       Returns: { message, freelancer }
+
+GET    /api/freelancers/search/skills?skill=value
+       Description: Search freelancers by skill
+       Roles: Public
+       Query Params: skill (required)
+       Returns: { count, freelancers }
+
+GET    /api/freelancers/top-rated?limit=10
+       Description: Get top rated freelancers
+       Roles: Public
+       Query Params: limit (optional, default: 10)
+       Returns: { count, freelancers }
+
+================================================================================
+4. CLIENTS ENDPOINTS (/api/clients)
+================================================================================
+
+GET    /api/clients
+       Description: Get all clients
+       Roles: Public
+       Returns: { count, clients }
+
+GET    /api/clients/:clientId
+       Description: Get client by ID
+       Roles: Public
+       Returns: { client }
+
+GET    /api/clients/profile/me
+       Description: Get current client profile
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { client }
+
+PUT    /api/clients/profile
+       Description: Update client profile
+       Roles: Client
+       Auth: Required (JWT)
+       Body: { company_name (optional), organization_type (optional), bio (optional), location (optional) }
+       Returns: { message, client }
+
+GET    /api/clients/:clientId/projects
+       Description: Get client's projects
+       Roles: Public
+       Returns: { count, projects }
+
+================================================================================
+5. JOBS ENDPOINTS (/api/jobs)
+================================================================================
+
+GET    /api/jobs?status=open
+       Description: Get all jobs
+       Roles: Public
+       Query Params: status (optional)
+       Returns: { count, jobs }
+
+GET    /api/jobs/:jobId
+       Description: Get job by ID
+       Roles: Public
+       Returns: { job }
+
+POST   /api/jobs
+       Description: Create job (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Body: { title, description, category, budget, duration_days, skills }
+       Returns: { message, job }
+
+PUT    /api/jobs/:jobId
+       Description: Update job (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Body: Job update fields
+       Returns: { message, job }
+
+PATCH  /api/jobs/:jobId/status
+       Description: Update job status
+       Roles: Client, Admin
+       Auth: Required (JWT)
+       Body: { status }
+       Returns: { message, job }
+
+DELETE /api/jobs/:jobId
+       Description: Delete job (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+6. JOB APPLICATIONS ENDPOINTS (/api/job-applications)
+================================================================================
+
+GET    /api/job-applications/job/:jobId
+       Description: Get applications for a job
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, applications }
+
+GET    /api/job-applications/freelancer/my-applications
+       Description: Get freelancer's applications
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { count, applications }
+
+POST   /api/job-applications
+       Description: Submit application (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Body: { job_id, cover_letter, proposed_budget }
+       Returns: { message, application }
+
+PATCH  /api/job-applications/:applicationId/accept
+       Description: Accept application (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { message, application }
+
+PATCH  /api/job-applications/:applicationId/reject
+       Description: Reject application (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { message, application }
+
+DELETE /api/job-applications/:applicationId
+       Description: Delete application (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+7. ORDERS ENDPOINTS (/api/orders)
+================================================================================
+
+GET    /api/orders
+       Description: Get all orders (or user's orders based on role)
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, orders }
+
+GET    /api/orders/:orderId
+       Description: Get order by ID
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { order }
+
+POST   /api/orders
+       Description: Create order
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { client_id, freelancer_id, job_id (optional), offer_id (optional), delivery_date, total_amount }
+       Returns: { message, order }
+
+PATCH  /api/orders/:orderId/status
+       Description: Update order status
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { status }
+       Returns: { message, order }
+
+PATCH  /api/orders/:orderId/complete
+       Description: Mark order as completed
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { message, order }
+
+================================================================================
+8. PAYMENTS ENDPOINTS (/api/payments)
+================================================================================
+
+GET    /api/payments
+       Description: Get all payments
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, payments }
+
+GET    /api/payments/:paymentId
+       Description: Get payment by ID
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { payment }
+
+GET    /api/payments/order/:orderId
+       Description: Get payments for an order
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, payments }
+
+POST   /api/payments
+       Description: Create payment
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { order_id, client_id, freelancer_id, amount, method }
+       Returns: { message, payment }
+
+PATCH  /api/payments/:paymentId/status
+       Description: Update payment status (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { status }
+       Returns: { message, payment }
+
+PATCH  /api/payments/:paymentId/complete
+       Description: Mark payment as completed
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message, payment }
+
+================================================================================
+9. REVIEWS ENDPOINTS (/api/reviews)
+================================================================================
+
+POST   /api/reviews
+       Description: Create review (client only)
+       Roles: Client
+       Auth: Required (JWT)
+       Body: { freelancer_id, bid_id, rating (1-5), comment }
+       Returns: { message, review }
+
+GET    /api/reviews/freelancer/:freelancerId
+       Description: Get reviews for freelancer
+       Roles: Public
+       Returns: { count, average_rating, reviews }
+
+GET    /api/reviews/my-reviews
+       Description: Get my reviews (freelancer)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { count, reviews }
+
+================================================================================
+10. MESSAGES ENDPOINTS (/api/messages)
+================================================================================
+
+POST   /api/messages
+       Description: Send message
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { recipient_id, project_id (optional), content }
+       Returns: { message, data }
+
+GET    /api/messages/conversation/:userId
+       Description: Get messages with user
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, messages }
+
+GET    /api/messages/inbox
+       Description: Get inbox messages
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, messages }
+
+PATCH  /api/messages/:messageId/read
+       Description: Mark message as read
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+11. NOTIFICATIONS ENDPOINTS (/api/notifications)
+================================================================================
+
+GET    /api/notifications
+       Description: Get notifications for current user
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, unread, notifications }
+
+GET    /api/notifications/unread
+       Description: Get unread notifications only
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, notifications }
+
+PATCH  /api/notifications/:notificationId/read
+       Description: Mark notification as read
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message, notification }
+
+PATCH  /api/notifications/mark-all/read
+       Description: Mark all notifications as read
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message }
+
+DELETE /api/notifications/:notificationId
+       Description: Delete notification
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+12. DISPUTES ENDPOINTS (/api/disputes)
+================================================================================
+
+GET    /api/disputes
+       Description: Get all disputes (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { count, disputes }
+
+GET    /api/disputes/:disputeId
+       Description: Get dispute by ID
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { dispute }
+
+GET    /api/disputes/order/:orderId
+       Description: Get disputes for an order
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, disputes }
+
+POST   /api/disputes
+       Description: Create dispute
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { order_id, raised_by (client|freelancer), reason }
+       Returns: { message, dispute }
+
+PATCH  /api/disputes/:disputeId/status
+       Description: Update dispute status (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { status }
+       Returns: { message, dispute }
+
+PATCH  /api/disputes/:disputeId/resolve
+       Description: Resolve dispute (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { resolution }
+       Returns: { message, dispute }
+
+================================================================================
+13. ADMINS ENDPOINTS (/api/admins)
+================================================================================
+
+GET    /api/admins
+       Description: Get all admins (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { count, admins }
+
+GET    /api/admins/:adminId
+       Description: Get admin by ID (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { admin }
+
+POST   /api/admins
+       Description: Create admin
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { user_id, role_level (optional) }
+       Returns: { message, admin }
+
+PUT    /api/admins/:adminId
+       Description: Update admin (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { role_level }
+       Returns: { message, admin }
+
+DELETE /api/admins/:adminId
+       Description: Delete admin (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+14. ACTIVITY LOGS ENDPOINTS (/api/activity-logs)
+================================================================================
+
+GET    /api/activity-logs
+       Description: Get all activity logs (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { count, logs }
+
+GET    /api/activity-logs/user/:userId
+       Description: Get activity logs by user (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { count, logs }
+
+POST   /api/activity-logs
+       Description: Add activity log
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Body: { action, ip_address }
+       Returns: { message, log }
+
+DELETE /api/activity-logs/before/:date
+       Description: Delete old logs (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+15. OPEN OFFERS ENDPOINTS (/api/open-offers)
+================================================================================
+
+GET    /api/open-offers
+       Description: Get all open offers
+       Roles: Public
+       Returns: { count, offers }
+
+GET    /api/open-offers/:offerId
+       Description: Get offer by ID
+       Roles: Public
+       Returns: { offer }
+
+GET    /api/open-offers/freelancer/my-offers
+       Description: Get freelancer's offers
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { count, offers }
+
+POST   /api/open-offers
+       Description: Create offer (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Body: { title, description, category, skills, price, delivery_time_days }
+       Returns: { message, offer }
+
+PUT    /api/open-offers/:offerId
+       Description: Update offer (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Body: Offer fields to update
+       Returns: { message, offer }
+
+DELETE /api/open-offers/:offerId
+       Description: Delete offer (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+16. AI SKILL TESTS ENDPOINTS (/api/ai-skill-tests)
+================================================================================
+
+GET    /api/ai-skill-tests
+       Description: Get all AI skill tests
+       Roles: Public
+       Returns: { count, tests }
+
+GET    /api/ai-skill-tests/freelancer/:freelancerId
+       Description: Get freelancer's tests
+       Roles: Public
+       Returns: { count, tests }
+
+GET    /api/ai-skill-tests/my-tests
+       Description: Get my tests (freelancer)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { count, tests }
+
+POST   /api/ai-skill-tests
+       Description: Create/submit test (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Body: { test_name, ai_score }
+       Returns: { message, test }
+
+GET    /api/ai-skill-tests/:testId
+       Description: Get test by ID
+       Roles: Public
+       Returns: { test }
+
+DELETE /api/ai-skill-tests/:testId
+       Description: Delete test (freelancer only)
+       Roles: Freelancer
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+17. AI RECOMMENDATIONS ENDPOINTS (/api/ai-recommendations)
+================================================================================
+
+GET    /api/ai-recommendations
+       Description: Get all AI recommendations
+       Roles: Authenticated
+       Auth: Required (JWT)
+       Returns: { count, recommendations }
+
+GET    /api/ai-recommendations/client/:clientId
+       Description: Get recommendations for client
+       Roles: Public
+       Returns: { count, recommendations }
+
+GET    /api/ai-recommendations/my-recommendations
+       Description: Get my recommendations (client)
+       Roles: Client
+       Auth: Required (JWT)
+       Returns: { count, recommendations }
+
+POST   /api/ai-recommendations/generate
+       Description: Generate recommendations (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Body: { client_id, freelancer_id, match_score, algorithm_version }
+       Returns: { message, recommendation }
+
+GET    /api/ai-recommendations/:recommendationId
+       Description: Get recommendation by ID
+       Roles: Public
+       Returns: { recommendation }
+
+DELETE /api/ai-recommendations/:recommendationId
+       Description: Delete recommendation (admin only)
+       Roles: Admin
+       Auth: Required (JWT)
+       Returns: { message }
+
+================================================================================
+18. HEALTH CHECK ENDPOINTS
+================================================================================
+
+GET    /health
+       Description: Health check endpoint
+       Roles: Public
+       Returns: { name, status, uptime, timestamp }
+
+GET    /
+       Description: Welcome page (HTML)
+       Roles: Public
+       Returns: HTML welcome page
+
+================================================================================
+AUTHENTICATION
+================================================================================
+
+Standard: JWT (JSON Web Token)
+Header: Authorization: Bearer <token>
+Token Expires In: 7 days (configurable via JWT_EXPIRY)
+
+Roles:
+- public: No authentication required
+- authenticated: Valid JWT token required
+- client: Client role required
+- freelancer: Freelancer role required
+- admin: Admin role required
+
+================================================================================
+RATE LIMITING
+================================================================================
+
+Rate Limit: 300 requests per 60 seconds
+Applied globally to all endpoints
+
+================================================================================
+ERROR RESPONSES
+================================================================================
+
+Status Codes:
+- 200: OK
+- 201: Created
+- 400: Bad Request (validation error)
+- 401: Unauthorized
+- 403: Forbidden (insufficient permissions)
+- 404: Not Found
+- 500: Server Error
+
+Error Response Format:
+{ error: "Error message description" }
+or
+{ error: "Validation error", details: [...] }
+
+================================================================================
+PAGINATION & FILTERING
+================================================================================
+
+Query Parameters (where applicable):
+- limit: Number of results per page
+- offset: Number of results to skip
+- status: Filter by status
+- skill: Filter by skill (search)
+- sort: Sort order
+
+Response includes:
+- count: Total number of results
+- data: Array of results
+
+================================================================================

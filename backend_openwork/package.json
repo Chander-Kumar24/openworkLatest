@@ -1,0 +1,36 @@
+{
+  "name": "backend_openwork",
+  "version": "1.0.0",
+  "description": "Complete Express + Supabase backend for OpenWork freelancing platform",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "db:setup": "node database/setup.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting...\""
+  },
+  "keywords": [
+    "express",
+    "supabase",
+    "freelancing",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.97.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "nodemon": "^3.1.14",
+    "zod": "^4.3.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
